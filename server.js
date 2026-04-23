@@ -16,6 +16,7 @@ const facultyRoutes = require('./routes/facultyRegistration');
 const memberRoutes = require('./routes/becomeMember');
 const collaborateRoute = require('./routes/collaborate');
 const paymentRoutes = require('./routes/payment');
+const visitorRoute = require('./routes/visitorRoute');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -44,6 +45,7 @@ app.use('/api/register-student', studentRoutes);
 app.use('/api/register-faculty', facultyRoutes);
 app.use('/api/become-member', memberRoutes);
 app.use('/api/payment', paymentRoutes);
+app.use('/api/visitors', visitorRoute);
 app.use('/api', collaborateRoute);
 app.get("/", (req, res) => res.send("Backend is alive!"));
 
