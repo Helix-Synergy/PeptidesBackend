@@ -219,7 +219,7 @@ router.post('/sync-payment-status', requireAdmin, async (req, res) => {
                         date: new Date().toLocaleDateString('en-IN'),
                         recipientName: `${record.firstName} ${record.lastName}`,
                         recipientAddress: record.address || '', // Assuming address field exists
-                        itemDescription: `Registration Fee for ${type}`,
+                        itemDescription: `Registration Fee for ${foundType || type || 'registration'}`,
                         amount: record.amount,
                         paymentId: record.razorpay_payment_id
                     };
