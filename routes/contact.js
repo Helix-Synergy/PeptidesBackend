@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const requireAdmin = require('../middleware/requireAdmin');
 const fs = require('fs');
 const multer = require('multer');
 const upload = multer();
@@ -7,7 +8,7 @@ const { sendEmail } = require('../utils/emailSender');
 const { ownerTemplate, confirmationTemplate } = require('../utils/emailTemplates');
 const { Contact } = require('../models/FormSchemas');
 
-router.get('/', async (req, res) => {
+router.get('/', requireAdmin, async (req, res) => {
     try {
         const query = req.query.source === 'Peptides'
             ? { $or: [{ source: 'Peptides' }, { source: { $exists: false } }] }
